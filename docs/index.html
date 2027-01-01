@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windyisle: a free dynamic island for Windows 11</title>
+<meta name="description" content="Windyisle is a free, open source dynamic island for Windows 11: music, calls, a volume mixer, timers, weather and notifications in one pill.">
+<link rel="canonical" href="https://giannisbfmv.github.io/windyisle/">
+<meta name="theme-color" content="#0b1420">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Windyisle">
+<meta property="og:title" content="Windyisle: a free dynamic island for Windows 11">
+<meta property="og:description" content="Windyisle is a free, open source dynamic island for Windows 11: music, calls, a volume mixer, timers, weather and notifications in one pill.">
+<meta property="og:url" content="https://giannisbfmv.github.io/windyisle/">
+<meta property="og:image" content="https://giannisbfmv.github.io/windyisle/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Windyisle website: A dynamic island for Windows, with the island open on its music card">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Windyisle: a free dynamic island for Windows 11">
+<meta name="twitter:description" content="Windyisle is a free, open source dynamic island for Windows 11: music, calls, a volume mixer, timers, weather and notifications in one pill.">
+<meta name="twitter:image" content="https://giannisbfmv.github.io/windyisle/preview.png">
+<link rel="icon" href="shared/windyisle.ico" sizes="any">
+<link rel="icon" href="shared/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="shared/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,800&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="shared/island.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "name": "Windyisle",
+   "url": "https://giannisbfmv.github.io/windyisle/",
+   "description": "A free, open source dynamic island for Windows. Music, calls, volume, timers, weather and notifications in one small pill at the top of the screen.",
+   "operatingSystem": "Windows 11",
+   "applicationCategory": "UtilitiesApplication",
+   "softwareVersion": "1.0.0",
+   "downloadUrl": "https://github.com/giannisBFMV/windyisle/releases/latest",
+   "license": "https://opensource.org/licenses/MIT",
+   "image": "https://giannisbfmv.github.io/windyisle/preview.png",
+   "sameAs": [
+    "https://github.com/giannisBFMV/windyisle",
+    "https://www.npmjs.com/package/windyisle"
+   ],
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is Windyisle free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Windyisle is free and open source under the MIT license. There is no account, no ads and no tracking."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is it safe? Why does Windows SmartScreen warn me?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "SmartScreen warns about apps that aren't code-signed, and Windyisle isn't. Click More info, then Run anyway. All of its code is on GitHub, so you can read it or build the app yourself."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does Windyisle work on Windows 10?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It's made for 64-bit Windows 11. Windows 10 hasn't been tested."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it work with Spotify and Discord?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The music card shows whatever your player shares with Windows, such as Spotify or a browser. The call card appears when you're in a call in Discord, WhatsApp, Teams and similar apps."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need Windhawk?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Windyisle is its own app and doesn't need Windhawk. It was inspired by the Dynamic Island mod for Windhawk."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does Windyisle go online?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Only for the weather, and only if you set a location. Then the city you search for and its approximate coordinates go to Open-Meteo. Everything else stays on your PC."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I remove it?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Right-click the island, untick Start with Windows, quit it and delete the exe. Its settings are kept in the registry under HKCU\\Software\\Windyisle."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<style>
+:root{--ink:#0b1420;--acc:#46cfc7;--teal:#46cfc7;--violet:#a5a8ff;--line:rgb(255 255 255 / .18);--mute:#c3ccd8;--d:"Archivo","Arial Black","Segoe UI",sans-serif;--b:"Figtree","Segoe UI",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px;background:var(--ink)}
+body{margin:0;background:var(--ink);color:#fff;font:400 18px/1.6 var(--b);-webkit-text-size-adjust:100%;overflow-x:clip;padding-top:52px}
+h1,h2,h3{font-family:var(--d);font-weight:800;font-stretch:125%;line-height:1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,7vw,104px);margin-bottom:28px}
+h2{font-size:clamp(34px,4.6vw,64px);margin-bottom:22px}
+h3{font-size:19px;font-stretch:112%;letter-spacing:-.01em;line-height:1.25;margin-bottom:4px}
+p{margin:0 0 1em;max-width:36em}
+a{color:inherit;text-underline-offset:3px;text-decoration-color:var(--acc)}
+code{font:500 .9em/1.2 Consolas,"Cascadia Mono",ui-monospace,monospace;overflow-wrap:anywhere}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.skip{position:absolute;left:-999px;top:60px;background:#fff;color:var(--ink);padding:10px 14px;border-radius:8px;z-index:60}
+.skip:focus{left:12px}
+
+/* the top bar holds the island, as the taskbar holds TrayMouse */
+.topbar{position:fixed;inset:0 0 auto;height:52px;background:var(--ink);color:#fff;z-index:20;display:flex;align-items:center;gap:22px;padding:0 clamp(14px,3vw,32px);font:600 15px/1 var(--b);border-bottom:1px solid rgb(255 255 255 / .08)}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font:800 17px/1 var(--d);font-stretch:112%}
+.topbar nav{display:flex;gap:18px;margin-left:12px;margin-right:auto}
+.topbar nav a{text-decoration:none;color:#dfe6ee}
+.topbar nav a:hover{color:#fff;text-decoration:underline;text-decoration-color:var(--teal)}
+.motion{border:1.5px solid rgb(255 255 255 / .5);background:none;border-radius:99px;min-height:34px;padding:0 14px;font-weight:600;font-size:14px}
+.motion:hover{border-color:#fff}
+#stage{position:fixed;inset:0 0 auto;height:214px;z-index:30;pointer-events:none}
+/* a brighter rim keeps the island apart from the dark bar and bands behind it */
+#stage .wi-edge rect{stroke:rgb(255 255 255 / .4)}
+
+/* deep bands; the bright teal and violet are only accents */
+.band{position:relative;padding:clamp(64px,11vh,130px) clamp(20px,6vw,88px) clamp(64px,10vh,120px)}
+.band>.in{max-width:44rem}
+.band::before,.band::after{content:"";position:absolute;left:0;right:0;top:-13px;height:14px}
+.band::before{background:inherit;-webkit-mask:var(--wave) repeat-x 0 0/48px 14px;mask:var(--wave) repeat-x 0 0/48px 14px}
+.band::after{background:var(--acc);opacity:.7;-webkit-mask:var(--wline) repeat-x 0 0/48px 14px;mask:var(--wline) repeat-x 0 0/48px 14px}
+:root{--wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 14'%3E%3Cpath d='M0 14V8c6 0 6-6 12-6s6 6 12 6 6-6 12-6 6 6 12 6v6z'/%3E%3C/svg%3E");--wline:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 14'%3E%3Cpath d='M0 8c6 0 6-6 12-6s6 6 12 6 6-6 12-6 6 6 12 6' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E")}
+.hero{padding-top:clamp(70px,14vh,150px);min-height:calc(100svh - 52px)}
+.hero::before,.hero::after,.first::before,.first::after{display:none}
+.teal{background:#0c3a3b}
+.violet{background:#25226a;--acc:var(--violet)}
+.fog{background:#15202e}
+.dark{background:#0e1723}
+.white{background:#1d2939}
+
+.lead{font-size:clamp(20px,1.8vw,23px);line-height:1.5}
+.here{font-weight:600}
+@media (min-width:1000px){.hero .lead,.hero h1{max-width:calc(74vw - 216px - clamp(20px,6vw,88px))}.hero h1{font-size:clamp(44px,min(7vw,9.5vw - 30px),104px)}.hero .here{position:absolute;left:calc(74% - 170px);top:212px;width:340px;text-align:center;font-size:17px;margin:0}.hero .here::before{content:"";display:block;width:2px;height:34px;background:var(--acc);margin:0 auto 12px}}
+.code,.npx{display:flex;align-items:center;gap:8px;max-width:24rem;background:#060b12;border:1px solid rgb(255 255 255 / .14);color:#fff;border-radius:14px;padding:7px 7px 7px 18px;margin:28px 0 16px}
+.code code,.npx code{flex:1;font-size:17px;white-space:nowrap;overflow:auto}
+.code button,.npx button{border:0;background:var(--teal);color:var(--ink);border-radius:9px;min-height:42px;padding:0 18px;font-weight:700}
+.code button:hover,.npx button:hover{background:#7fe0d9}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-bottom:18px}
+.go{display:inline-block;background:var(--teal);color:var(--ink);text-decoration:none;font-weight:700;border-radius:99px;padding:14px 24px}
+.go:hover{background:#7fe0d9}
+.small{font-size:15.5px;color:var(--mute)}
+.get{margin:0 0 18px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,12rem));gap:24px;margin-top:56px}
+.facts b{display:block;white-space:nowrap;font:800 clamp(36px,4vw,46px)/1 var(--d);font-stretch:125%;letter-spacing:-.04em;color:var(--acc)}
+.facts span{font-weight:600;font-size:16px;color:var(--mute)}
+
+.act{font:inherit;font-weight:700;color:inherit;background:none;border:0;border-bottom:2.5px solid var(--acc);padding:0 1px;margin:0 -1px;border-radius:0;line-height:1.2}
+.act:hover{background:rgb(255 255 255 / .14)}
+html:not(.js) .act{border:0;font-weight:inherit;cursor:auto}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 18px}
+.chip{border:2px solid rgb(255 255 255 / .7);background:none;border-radius:99px;min-height:44px;padding:0 20px;font-weight:700;font-size:16px}
+.chip:hover{border-color:#fff;background:rgb(255 255 255 / .1)}
+.chip[aria-pressed=true]{background:var(--acc);color:var(--ink);border-color:var(--acc)}
+html:not(.js) .chips,html:not(.js) .play{display:none}
+
+.note{font-size:15.5px;color:var(--mute)}
+figure{margin:32px 0 0}
+figure img{display:block;width:100%;max-width:580px;height:auto;border-radius:16px;background:var(--ink)}
+figcaption{font-size:15px;margin-top:10px;color:var(--mute)}
+.how,.privacy{border-collapse:collapse;width:100%;max-width:46rem;margin:0 0 1em;font-size:17px}
+.how th,.how td,.privacy th,.privacy td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-top:1.5px solid var(--line)}
+.how th{white-space:nowrap;font-weight:700;color:var(--acc)}
+.privacy thead th{border-top:0;font-size:15px;color:var(--mute)}
+.privacy td:first-child{width:38%;font-weight:600}
+.qa{border-top:1.5px solid var(--line);padding:20px 0 6px;max-width:46rem}
+.qa h3{font-size:20px}
+.qa p{color:#dfe6ee}
+.play h3{font-size:17px;margin:22px 0 2px;color:var(--mute)}
+.play .chips{margin-top:6px}
+
+/* each app in the colors of its own site */
+.maker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:60rem;margin-top:10px}
+.maker article{border-radius:18px;padding:28px}
+.maker h3{font-size:26px;margin-bottom:10px}
+.maker .code{margin:18px 0 18px;border:0}
+.maker .visit{display:inline-block;text-decoration:none;font-weight:700}
+.mk-tray{background:#12131f;color:#e6e8ff;box-shadow:inset 0 8px 0 #2437ff,0 0 0 1px rgb(150 140 255 / .25);font-family:Geist,"Segoe UI",system-ui,sans-serif}
+.mk-tray h3{color:#fff}
+.mk-tray .code{background:#0a0b14;border-radius:9px}
+.mk-tray .code code{color:#e6e8ff}
+.mk-tray .code button{background:#fff;color:#14162b;border-radius:7px;font-family:Consolas,"Cascadia Mono",monospace}
+.mk-tray .code button:hover{background:#968cff}
+.mk-tray .visit{background:#fff;color:#14162b;border-radius:9px;padding:12px 20px;font-weight:600}
+.mk-tray .visit:hover{background:#968cff}
+.mk-pet{background:#1c120e;color:#fbeee6;box-shadow:0 0 0 1px rgb(255 201 51 / .25)}
+.mk-pet h3{color:#ffc933}
+.mk-pet .code{background:#2a1b15;border-radius:12px}
+.mk-pet .code code{color:#ffc933}
+.mk-pet .code button{background:#4a362c;color:#fbeee6;border-radius:10px}
+.mk-pet .code button:hover{background:#5e463a}
+.mk-pet .visit{background:#ffc933;color:#1c120e;border-radius:12px;padding:12px 20px}
+.mk-pet .visit:hover{background:#ffd866}
+footer{background:#070c14;color:#c9d3e0;padding:32px clamp(20px,6vw,88px) 48px;font-size:15.5px}
+footer p{max-width:60em}
+footer a{color:#fff}
+
+@media (max-width:999px){
+  .topbar nav{display:none}
+  .motion{margin-left:auto}
+  .topbar .brand{margin-right:auto}
+  .brand span{display:none}
+  .facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .maker{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  body{font-size:17px}
+  .facts{grid-template-columns:1fr 1fr}
+  .how th{white-space:normal}
+  .privacy,.privacy tbody,.privacy tr,.privacy td{display:block}
+  .privacy thead{display:none}
+  .privacy tr{border-top:1.5px solid var(--line);padding:10px 0}
+  .privacy td{border:0;padding:2px 0;width:auto!important}
+  .maker article{padding:22px}
+}
+.mou{display:inline}.tap{display:none}
+@media (hover:none) and (pointer:coarse){.mou{display:none}.tap{display:inline}}
+@media (max-width:600px){
+  .motion{width:34px;padding:0;font-size:0}
+  .motion::before{content:"\275A\275A";font-size:11px;letter-spacing:-2px}
+  .motion[aria-pressed=true]::before{content:"\25B6";letter-spacing:0}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="topbar">
+  <a class="brand" href="#main"><img src="shared/icon.png" width="26" height="26" alt=""><span>Windyisle</span></a>
+  <nav aria-label="Page"><a href="#download">Download</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a><a href="#play">Try it</a><a href="https://github.com/giannisBFMV/windyisle">GitHub</a></nav>
+  <button class="motion" type="button" id="motion" aria-pressed="false">Pause motion</button>
+</header>
+<div id="stage" aria-label="Windyisle demo"></div>
+
+<main id="main">
+  <section class="band teal hero first" data-card="song" aria-labelledby="h1">
+    <div class="in">
+      <h1 id="h1">A dynamic island for Windows</h1>
+      <p class="lead">Windyisle puts your music, calls, volume, timers, weather and notifications in one small pill at the top of the screen. Free, open source, made for Windows 11.</p>
+      <p class="here">It's running on this page: look at the top. <span class="mou">Hover it, scroll on it, drag it, or right-click it.</span><span class="tap">Tap it, then swipe to change cards.</span> As you read on, it opens the card each part is about, and the underlined words work it for you. Want to play with it without the page taking over? <a href="#play">There&#x27;s a spot for that at the end</a>.</p>
+      <div class="code"><code id="npx-hero">npx windyisle</code><button type="button" data-copy="npx-hero">Copy</button></div>
+      <div class="links"><a class="go" href="https://github.com/giannisBFMV/windyisle/releases/latest">Download the .exe</a><a href="https://github.com/giannisBFMV/windyisle">View on GitHub</a><a href="https://www.npmjs.com/package/windyisle">npm</a></div>
+      <p class="small">64-bit Windows 11. No account, no ads, no tracking.</p>
+      <div class="facts">
+        <p><b>1 MB</b><span>or less, a single exe with nothing to install</span></p>
+        <p><b>8</b><span>cards, from music to CPU and network</span></p>
+        <p><b>0</b><span>accounts, analytics or update checks</span></p>
+      </div>
+      <noscript><p><img src="shared/demo.webp" width="640" height="330" style="max-width:100%;height:auto;border-radius:16px" alt="Windyisle opening from a pill and moving through its song, call, clock, timer, calendar, weather, mixer and system cards"></p></noscript>
+    </div>
+  </section>
+
+  <section class="band violet feat" data-card="song" aria-labelledby="h-music">
+    <div class="in">
+      <h2 id="h-music">Music, in the colors of the album</h2>
+      <p>While a song plays, the pill shows its cover, its title and little bars that move with the sound. Open it for the cover, the controls and a wavy progress bar you can drag to any point. The card takes its colors from the album art, so every song looks a bit different.</p>
+      <p>Go on, <button class="act" type="button" data-wi-keep data-do="toggle">pause the song</button>, <button class="act" type="button" data-wi-keep data-do="next">skip to the next one</button>, or drag the little line on the wave. Several players open? The icons in the corner let you <button class="act" type="button" data-wi-keep data-do="player">pick the one to control</button>, like a music app or a video in your browser. It shows whatever your player shares with Windows' own media controls.</p>
+    </div>
+  </section>
+
+  <section class="band fog feat" data-card="call" aria-labelledby="h-calls">
+    <div class="in">
+      <h2 id="h-calls">Calls, with mute one hover away</h2>
+      <p>In a call in Discord, WhatsApp, Teams or a similar app, a call card comes first. It has a big button to mute your microphone, a meter that shows the microphone picks you up, and the call's volume.</p>
+      <p>Try it: <button class="act" type="button" data-wi-keep data-do="call">start a pretend call</button>, then <button class="act" type="button" data-wi-keep data-do="mute">mute the microphone</button>. While an app uses your microphone, an orange privacy dot sits in the pill. The camera gets a green one.</p>
+      <p class="note">Muting a call mutes the microphone in Windows, so the app you're calling with won't show its own mute icon.</p>
+    </div>
+  </section>
+
+  <section class="band teal feat" data-card="mixer" aria-labelledby="h-mixer">
+    <div class="in">
+      <h2 id="h-mixer">A volume mixer for every app</h2>
+      <p>Every app that plays sound gets its own slider and mute button, so a loud game doesn't drown out a call. The switch at the top moves the sound between your speakers and headphones. Think of it as a Windows volume mixer widget that's always one hover away.</p>
+      <p><button class="act" type="button" data-wi-keep data-do="mixer">Open the mixer</button> and drag a slider.</p>
+      <p class="note">Windows has no official way for apps to change the default sound output, so that switch uses an undocumented one that a Windows update could break.</p>
+    </div>
+  </section>
+
+  <section class="band dark feat" data-card="timer" aria-labelledby="h-timer">
+    <div class="in">
+      <h2 id="h-timer">Timer and stopwatch</h2>
+      <p>Pick a length, press start and get on with your day. The time left stays in the pill, and when it runs out, the island lets you know.</p>
+      <div class="chips" role="group" aria-label="Start a timer">
+        <button class="chip" type="button" data-wi-keep data-timer="10">10 seconds</button>
+        <button class="chip" type="button" data-wi-keep data-timer="60">1 minute</button>
+        <button class="chip" type="button" data-wi-keep data-timer="300">5 minutes</button>
+      </div>
+      <p class="note">The real app offers 1, 5, 10, 25 and 60 minutes, fine-tuned with plus and minus. The 10 seconds here are only so you don't wait.</p>
+    </div>
+  </section>
+
+  <section class="band violet feat" data-card="toast" aria-labelledby="h-notes">
+    <div class="in">
+      <h2 id="h-notes">Notifications from Windows and your phone</h2>
+      <p>Messages show up in the island, from Windows apps and from your phone through Phone Link. Click one to open it, or dismiss it with the cross.</p>
+      <p><button class="act" type="button" data-wi-keep data-do="msg">Send me a message</button> to see one arrive.</p>
+    </div>
+  </section>
+
+  <section class="band fog feat" data-card="clock" aria-labelledby="h-more">
+    <div class="in">
+      <h2 id="h-more">Clock, calendar, weather and system</h2>
+      <p>With nothing playing, the pill shows the time. The other cards hold a big clock, this month's calendar, the weather with a five-day forecast, and how busy your PC is: CPU, GPU, memory and network speed.</p>
+      <p>Peek at the <button class="act" type="button" data-wi-keep data-card-go="calendar">calendar</button>, the <button class="act" type="button" data-wi-keep data-card-go="weather">weather</button> or the <button class="act" type="button" data-wi-keep data-card-go="system">system card</button>. The clock and calendar use your own date and time. The weather here is sample data for a made-up day on Naxos. The app shows your real forecast once you pick a city.</p>
+      <figure>
+        <img src="shared/cards.png" width="1160" height="1160" loading="lazy" decoding="async" alt="The song, call, mixer, timer, weather, calendar, system and notification cards of the Windyisle app">
+        <figcaption>The cards of the real app, on Windows 11.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band teal feat" data-card="theme" aria-labelledby="h-yours">
+    <div class="in">
+      <h2 id="h-yours">Make it yours</h2>
+      <p>Give the island a solid color, a gradient or your wallpaper's colors. On this page the wallpaper is the section you're reading, so the island changes color as you scroll. Arrange or hide cards, give the clock its own background, and drag the island anywhere, on any monitor. It remembers where you left it.</p>
+      <div class="chips" role="group" aria-label="Island theme">
+        <button class="chip" type="button" data-wi-keep data-theme="solid" aria-pressed="false">Solid</button>
+        <button class="chip" type="button" data-wi-keep data-theme="gradient" aria-pressed="false">Gradient</button>
+        <button class="chip" type="button" data-wi-keep data-theme="wallpaper" aria-pressed="true">Wallpaper</button>
+      </div>
+      <p>Use a wireless mouse? Turn on <b>Wireless mouse</b> in the menu to see its battery in the pill. It supports the same mice as <a href="https://giannisbfmv.github.io/traymouse/">TrayMouse</a>.</p>
+    </div>
+  </section>
+
+  <section class="band dark" id="download" aria-labelledby="h-dl">
+    <div class="in">
+      <h2 id="h-dl">Get it</h2>
+<p class="get"><a class="go" href="https://github.com/giannisBFMV/windyisle/releases/latest">Download windyisle.exe</a></p>
+<p>A single file under 1 MB, with nothing to install. Double-click it and the island appears at the top of your screen.</p>
+<p>Or, with <a href="https://nodejs.org">Node.js</a> installed, run it from a terminal:</p>
+<div class="npx"><code id="npx-cmd">npx windyisle</code><button type="button" data-copy="npx-cmd">Copy</button></div>
+<p class="note">Windows SmartScreen may warn you because the app isn't code-signed. Click <b>More info</b>, then <b>Run anyway</b>, or <a href="https://github.com/giannisBFMV/windyisle#build-from-source">build it yourself</a>. Made for 64-bit Windows 11. Windows 10 hasn't been tested.</p>
+    </div>
+  </section>
+
+  <section class="band white" aria-labelledby="h-use">
+    <div class="in">
+      <h2 id="h-use">How to use it</h2>
+      <table class="how"><tbody>
+        <tr><th scope="row">Hover</th><td>over the island to open it.</td></tr>
+        <tr><th scope="row">Scroll</th><td>on it, or click the dots, to change card.</td></tr>
+        <tr><th scope="row">Drag</th><td>it to move it. It remembers where.</td></tr>
+        <tr><th scope="row">Right-click</th><td>it to change the theme, clock background, monitor, cards, weather location and notifications, pin it on top, start it with Windows, or quit.</td></tr>
+      </tbody></table>
+      <h3 style="margin-top:36px">Start it with Windows</h3>
+      <p>Right-click the island and tick <b>Start with Windows</b>. To remove Windyisle, untick it, quit the app and delete the exe.</p>
+    </div>
+  </section>
+
+  <section class="band dark" id="privacy" aria-labelledby="h-privacy">
+    <div class="in" style="max-width:52rem">
+      <h2 id="h-privacy">Privacy: what stays on your PC</h2>
+      <p>Windyisle is open source: all of its code is <a href="https://github.com/giannisBFMV/windyisle">on GitHub</a>, so you can check everything below or build the app yourself.</p>
+<table class="privacy">
+<thead><tr><th scope="col">What</th><th scope="col">Where</th></tr></thead>
+<tbody>
+<tr><td>Music, album covers and player controls</td><td><b>Local.</b> Read from Windows, which gets them from your player.</td></tr>
+<tr><td>The moving music bars</td><td><b>Local.</b> Worked out live from the sound your PC is playing. That sound is never saved or sent.</td></tr>
+<tr><td>Notifications, including your phone's</td><td><b>Local.</b> Read from Windows, never saved or sent.</td></tr>
+<tr><td>Calls and microphone</td><td><b>Local.</b> It reads how loud the microphone is while you're in a call. It never records or listens to what you say.</td></tr>
+<tr><td>App volumes, sound output, CPU, GPU, memory, network speed and mouse battery</td><td><b>Local.</b></td></tr>
+<tr><td>Clock, calendar, timer and stopwatch</td><td><b>Local.</b></td></tr>
+<tr><td>Your settings</td><td><b>Local.</b> Kept in the registry under <code>HKCU\Software\Windyisle</code>.</td></tr>
+<tr><td>Weather</td><td><b>Online, and only if you set a location.</b> The city name you search for and the location's approximate coordinates (about 1 km) go to <a href="https://open-meteo.com">Open-Meteo</a>, which also sees your IP address, as any website does.</td></tr>
+</tbody>
+</table>
+<p>No weather location set? Then Windyisle never goes online by itself. It collects no data: no accounts, analytics, telemetry or update checks. The <code>npx</code> command does use the internet, to download the app from npm.</p>
+    </div>
+  </section>
+
+  <section class="band white" id="faq" aria-labelledby="h-faq">
+    <div class="in">
+      <h2 id="h-faq">Questions</h2>
+<div class="qa"><h3>Is Windyisle free?</h3><p>Yes. Windyisle is free and open source under the MIT license. There is no account, no ads and no tracking.</p></div>
+<div class="qa"><h3>Is it safe? Why does Windows SmartScreen warn me?</h3><p>SmartScreen warns about apps that aren&#x27;t code-signed, and Windyisle isn&#x27;t. Click More info, then Run anyway. All of its code is on GitHub, so you can read it or build the app yourself.</p></div>
+<div class="qa"><h3>Does Windyisle work on Windows 10?</h3><p>It&#x27;s made for 64-bit Windows 11. Windows 10 hasn&#x27;t been tested.</p></div>
+<div class="qa"><h3>Does it work with Spotify and Discord?</h3><p>The music card shows whatever your player shares with Windows, such as Spotify or a browser. The call card appears when you&#x27;re in a call in Discord, WhatsApp, Teams and similar apps.</p></div>
+<div class="qa"><h3>Do I need Windhawk?</h3><p>No. Windyisle is its own app and doesn&#x27;t need Windhawk. It was inspired by the Dynamic Island mod for Windhawk.</p></div>
+<div class="qa"><h3>Does Windyisle go online?</h3><p>Only for the weather, and only if you set a location. Then the city you search for and its approximate coordinates go to Open-Meteo. Everything else stays on your PC.</p></div>
+<div class="qa"><h3>How do I remove it?</h3><p>Right-click the island, untick Start with Windows, quit it and delete the exe. Its settings are kept in the registry under HKCU\Software\Windyisle.</p></div>
+    </div>
+  </section>
+
+  <section class="band violet" id="play" data-free aria-labelledby="h-play">
+    <div class="in">
+      <h2 id="h-play">Your turn: play with it</h2>
+      <p>Up to here the page moved the island for you. From here on it's all yours: nothing changes unless you press something. Use the buttons, or the island itself.</p>
+      <div class="play">
+        <h3 id="p-music">Music</h3>
+        <div class="chips" role="group" aria-labelledby="p-music"><button class="chip" type="button" data-wi-keep data-do="toggle">Play or pause</button><button class="chip" type="button" data-wi-keep data-do="next">Next song</button></div>
+        <h3 id="p-more">Calls, timer and messages</h3>
+        <div class="chips" role="group" aria-labelledby="p-more"><button class="chip" type="button" data-wi-keep data-do="call">Start a pretend call</button><button class="chip" type="button" data-wi-keep data-do="mutetoggle">Mute or unmute</button><button class="chip" type="button" data-wi-keep data-timer="10">10 second timer</button><button class="chip" type="button" data-wi-keep data-do="msg">Send a message</button></div>
+        <h3 id="p-theme">Theme</h3>
+        <div class="chips" role="group" aria-labelledby="p-theme"><button class="chip" type="button" data-wi-keep data-theme="solid" aria-pressed="false">Solid</button><button class="chip" type="button" data-wi-keep data-theme="gradient" aria-pressed="false">Gradient</button><button class="chip" type="button" data-wi-keep data-theme="wallpaper" aria-pressed="true">Wallpaper</button></div>
+        <h3 id="p-cards">Open a card</h3>
+        <div class="chips" role="group" aria-labelledby="p-cards"><button class="chip" type="button" data-wi-keep data-card-go="song">Song</button><button class="chip" type="button" data-wi-keep data-card-go="call">Call</button><button class="chip" type="button" data-wi-keep data-card-go="clock">Clock</button><button class="chip" type="button" data-wi-keep data-card-go="timer">Timer</button><button class="chip" type="button" data-wi-keep data-card-go="calendar">Calendar</button><button class="chip" type="button" data-wi-keep data-card-go="weather">Weather</button><button class="chip" type="button" data-wi-keep data-card-go="mixer">Volume mixer</button><button class="chip" type="button" data-wi-keep data-card-go="system">System</button><button class="chip" type="button" data-wi-keep data-do="close">Close it</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band dark" data-free aria-labelledby="h-maker">
+    <div class="in" style="max-width:none">
+      <h2 id="h-maker">From the same maker</h2>
+      <div class="maker">
+        <article class="mk-tray">
+          <h3>TrayMouse</h3>
+          <p>Your wireless mouse battery on the Windows taskbar: a tiny mouse icon and the battery percentage next to your system tray. Open source, and it collects no data at all.</p>
+          <div class="code"><code id="npx-tm">npx traymouse</code><button type="button" data-copy="npx-tm">Copy</button></div>
+          <a class="visit" href="https://giannisbfmv.github.io/traymouse/">Visit the TrayMouse site</a>
+        </article>
+        <article class="mk-pet">
+          <h3>Claude Pixel Pet</h3>
+          <p>A lightweight pixel-art desktop companion for Windows. It shows when Claude is working, when your session is idle, and when you approach your usage limits.</p>
+          <div class="code"><code id="npx-pp">npx claude-pixel-pet</code><button type="button" data-copy="npx-pp">Copy</button></div>
+          <a class="visit" href="https://pixelpet.dev">Visit pixelpet.dev</a>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Windyisle is free and open source under the MIT license. <a href="https://github.com/giannisBFMV/windyisle">Source on GitHub</a>, <a href="https://www.npmjs.com/package/windyisle">package on npm</a>.</p>
+  <p>Inspired by the <a href="https://windhawk.net/mods/dynamic-island-for-windows">Dynamic Island mod for Windhawk</a>. Weather in the app by <a href="https://open-meteo.com">Open-Meteo.com</a> (CC BY 4.0).</p>
+</footer>
+
+<script src="shared/island.js"></script>
+<script>
+(function () {
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var text = document.getElementById(b.getAttribute('data-copy')).textContent, done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1600); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+    function fallback() { var t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch (e) {} t.remove(); }
+  });
+});
+  var wide = matchMedia('(min-width: 1000px)');
+  var isl = Windyisle.mount(document.getElementById('stage'), { theme: 'wallpaper', wallpaper: ['#46cfc7', '#2f8fd6'], top: 9, x: wide.matches ? 0.74 : 0.5, label: 'Windyisle demo island' });
+  wide.addEventListener('change', function () { isl.setHome(wide.matches ? 0.74 : 0.5); });
+
+  var motion = document.getElementById('motion');
+  motion.addEventListener('click', function () {
+    var paused = motion.getAttribute('aria-pressed') !== 'true';
+    motion.setAttribute('aria-pressed', paused ? 'true' : 'false');
+    motion.textContent = paused ? 'Play motion' : 'Pause motion';
+    isl.setMotion(!paused);
+  });
+
+  // The underlined words and the chips work the island directly.
+  function syncTheme(t) { document.querySelectorAll('[data-theme]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-theme') === t ? 'true' : 'false'); }); }
+  isl.on('theme', syncTheme);
+  var MSG = { app: 'Phone Link', title: 'Maria', body: 'See you at the beach at six!' };
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.act, .chip');
+    if (!b) return;
+    clearTimeout(shortTimer);
+    var go = b.getAttribute('data-card-go'), theme = b.getAttribute('data-theme'), t = b.getAttribute('data-timer');
+    if (go === 'call' && !isl.state().call) return isl.startCall('Maria');
+    if (go) return isl.open(go);
+    if (theme) { isl.setTheme(theme); return isl.open('clock'); }
+    if (t) { isl.setTimer(+t); return isl.open('timer'); }
+    switch (b.getAttribute('data-do')) {
+      case 'toggle': isl.toggle(); isl.open('song'); break;
+      case 'next': isl.nextSong(); isl.open('song'); break;
+      case 'player': isl.open('song'); isl.el.querySelector('[data-p="1"]').click(); break;
+      case 'call': if (isl.state().call) isl.open('call'); else isl.startCall('Maria'); break;
+      case 'mute': if (!isl.state().call) isl.startCall('Maria'); isl.mute(true); isl.open('call'); break;
+      case 'mutetoggle': if (!isl.state().call) isl.startCall('Maria'); isl.mute(); isl.open('call'); break;
+      case 'mixer': isl.open('mixer'); break;
+      case 'msg': isl.notify(MSG); break;
+      case 'close': isl.close(); break;
+    }
+  });
+
+  // Scrolling always wins: whenever a new section is the one being read, the island shows
+  // that section's card and a demo state that has something to show.
+  var WALL = { teal: ['#46cfc7', '#2f8fd6'], violet: ['#8f93ff', '#c76bd9'], fog: ['#6f93c4', '#46cfc7'], dark: ['#46cfc7', '#5a5fe6'], white: ['#5a9be6', '#8f93ff'] };
+  var sections = [].slice.call(document.querySelectorAll('main > section')), active = null, pending = null, settle = 0, shortTimer = 0;
+  function tone(sec) { for (var k in WALL) if (sec.classList.contains(k)) return WALL[k]; return WALL.dark; }
+  function enter(sec) {
+    var from = active;
+    active = sec;
+    clearTimeout(shortTimer);
+    isl.setWallpaper(tone(sec));
+    var card = sec.getAttribute('data-card');
+    var free = sec.hasAttribute('data-free'), fromCalls = from && from.getAttribute('data-card') === 'call';
+    if (card !== 'call' && isl.state().call && (!free || fromCalls)) isl.endCall(); // leaving the calls section ends the pretend call
+    if (free) return; // "Your turn" and below: nothing else is forced
+    if (sec.classList.contains('hero') && !wide.matches) card = null; // keep the first phone screen readable
+    if (card === 'song' || sec.classList.contains('hero')) isl.play();
+    if (card === 'call') { if (!isl.state().call) isl.startCall('Maria'); isl.mute(false); }
+    if (card === 'toast') { isl.direct(null); isl.notify(MSG); return; }
+    isl.direct(card === 'theme' ? 'clock' : card);
+    // On narrow screens the open card covers the text, so it shows for a few seconds.
+    if (card && !wide.matches) shortTimer = setTimeout(function () { if (active === sec && isl.state().card === (card === 'theme' ? 'clock' : card)) isl.close(); }, 4000);
+  }
+  isl.on('input', function () { clearTimeout(shortTimer); });
+  function current() {
+    var line = innerHeight * 0.45;
+    for (var i = 0; i < sections.length; i++) { var r = sections[i].getBoundingClientRect(); if (r.top <= line && r.bottom > line) return sections[i]; }
+    return line < (sections[0] && sections[0].getBoundingClientRect().top) ? sections[0] : null;
+  }
+  // Wait until the section under the reading line stays put for a moment, so scrolling fast
+  // or jumping through the nav ends on the right card and never sets off the ones in between.
+  function check() {
+    var sec = current();
+    if (!sec || sec === active) { pending = null; clearTimeout(settle); return; }
+    if (sec === pending) return;
+    pending = sec; clearTimeout(settle);
+    settle = setTimeout(function () { pending = null; if (current() === sec && sec !== active) enter(sec); else check(); }, 160);
+  }
+  addEventListener('scroll', check, { passive: true });
+  addEventListener('resize', check);
+  var first = current(); if (first) enter(first);
+})();
+</script>
+</body>
+</html>

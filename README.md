@@ -4,6 +4,8 @@
 
 **Free and open source** ([MIT](LICENSE)). No account, no ads, no tracking, and everything except the weather stays on your PC.
 
+**[Try it in your browser](https://giannisbfmv.github.io/windyisle/)** before you download it.
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/giannisBFMV/windyisle/main/assets/demo.webp" alt="Windyisle opening from a pill and moving through its song, call, clock, timer, calendar, weather, mixer and system cards" width="640">
 </p>
