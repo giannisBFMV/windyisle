@@ -2,6 +2,8 @@
 
 **A dynamic island for Windows.** Your music, calls, volume, timers, weather and notifications in one small pill at the top of the screen.
 
+**Free and open source** ([MIT](LICENSE)). No account, no ads, no tracking, and everything except the weather stays on your PC.
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/giannisBFMV/windyisle/main/assets/demo.webp" alt="Windyisle opening from a pill and moving through its song, call, clock, timer, calendar, weather, mixer and system cards" width="640">
 </p>
@@ -47,9 +49,23 @@ Turn on **Wireless mouse** in the same menu to see your mouse's battery in the p
 
 To remove Windyisle, untick **Start with Windows**, quit it and delete the exe.
 
-## Privacy
+## Privacy: what's local and what's online
 
-No accounts, no analytics, no telemetry. The app itself only goes online for the weather: if you set a location, its coordinates (and the city name you search for) are sent to [Open-Meteo](https://open-meteo.com). The microphone is only read during a call, to draw the level on the call card; nothing is recorded. Your settings are kept in the registry under `HKCU\Software\Windyisle`.
+Windyisle is **open source**: all of its code is in [this repository](https://github.com/giannisBFMV/windyisle), so you can check everything below or build the app yourself. It collects no data: no accounts, analytics, telemetry or update checks.
+
+| What | Where |
+|---|---|
+| Music, album covers and player controls | 💻 **Local.** Read from Windows, which gets them from your player |
+| The moving music bars | 💻 **Local.** Worked out live from the sound your PC is playing; that sound is never saved or sent |
+| Notifications, including your phone's | 💻 **Local.** Read from Windows; never saved or sent |
+| Calls and microphone | 💻 **Local.** It reads how loud the microphone is while you're in a call. It never records or listens to what you say |
+| App volumes and sound output | 💻 **Local** |
+| CPU, GPU, memory, network speed and mouse battery | 💻 **Local** |
+| Clock, calendar, timer and stopwatch | 💻 **Local** |
+| Your settings | 💻 **Local.** Kept in the registry under `HKCU\Software\Windyisle` |
+| **Weather** | 🌐 **Online**, and only if you set a location. The city name you search for and the location's approximate coordinates (about 1 km) go to [Open-Meteo](https://open-meteo.com), which also sees your IP address, as any website does |
+
+No weather location set? Then Windyisle never goes online by itself. The `npx` command does use the internet, to download the app from npm.
 
 ## Good to know
 
