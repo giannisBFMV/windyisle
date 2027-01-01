@@ -1,0 +1,33 @@
+{
+  "name": "windyisle",
+  "version": "1.0.0",
+  "description": "A dynamic island for Windows: music, calls, volume, timers, weather and notifications in one small pill.",
+  "bin": {
+    "windyisle": "bin/windyisle.js"
+  },
+  "files": [
+    "bin/"
+  ],
+  "os": [
+    "win32"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "keywords": [
+    "dynamic-island",
+    "windows",
+    "windows-11",
+    "media-controls",
+    "volume-mixer",
+    "widget",
+    "desktop"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/giannisBFMV/windyisle.git"
+  },
+  "homepage": "https://github.com/giannisBFMV/windyisle#readme",
+  "bugs": "https://github.com/giannisBFMV/windyisle/issues",
+  "license": "MIT"
+}
