@@ -2,6 +2,7 @@
 use crate::Tab;
 use crate::theme::MAX_COLORS;
 use crate::weather::Place;
+use std::path::{Path, PathBuf};
 
 const KEY: &str = r"Software\Windyisle";
 
@@ -171,20 +172,75 @@ pub fn autostart(name: &str) -> bool {
     user.open(RUN).is_ok_and(|k| k.get_string(name).is_ok()) && !switched_off
 }
 
-pub fn set_autostart(name: &str, on: bool) -> windows_registry::Result<()> {
+pub fn set_autostart(name: &str, on: bool) -> std::io::Result<()> {
     let user = windows_registry::CURRENT_USER;
     let key = user.create(RUN)?;
     if !on {
-        return key.remove_value(name);
+        return Ok(key.remove_value(name)?);
     }
+    let program = startup_program()?; // first, so that a failed copy changes nothing
     if let Ok(approved) = user.create(APPROVED) {
         let _ = approved.remove_value(name); // usually there is none
     }
-    let program = std::env::current_exe().unwrap_or_default();
-    key.set_string(name, format!("\"{}\"", program.display()).as_str())
+    Ok(key.set_string(name, format!("\"{}\"", program.display()).as_str())?)
 }
 
-/// Windows starts the copy that ran last, so moving the exe or getting a newer one needs no extra step.
+/// The version of the copy in %LOCALAPPDATA%\Windyisle, stored under `KEY`
+const KEPT_VERSION: &str = "KeptVersion";
+
+/// What Windows should start: this exe where it is, except under `npx`, which runs it from npm's cache.
+/// Clearing that cache must not break the startup entry, so that one gets a copy of its own.
+fn startup_program() -> std::io::Result<PathBuf> {
+    let program = std::env::current_exe()?;
+    let local = std::env::var_os("LOCALAPPDATA").ok_or(std::io::ErrorKind::NotFound)?;
+    let kept = Path::new(&local).join("Windyisle").join("windyisle.exe");
+    let key = windows_registry::CURRENT_USER.create(KEY)?;
+    let mine = env!("CARGO_PKG_VERSION");
+    if program == kept {
+        key.set_string(KEPT_VERSION, mine)?; // someone may have put a newer exe here by hand
+        return Ok(program);
+    }
+    if !from_npx(&program) {
+        return Ok(program);
+    }
+    if keep_copy(&program, &kept, mine, &key.get_string(KEPT_VERSION).unwrap_or_default())? {
+        key.set_string(KEPT_VERSION, mine)?;
+    }
+    Ok(kept)
+}
+
+/// Whether the path is inside npx's cache: `...\_npx\<hash>\node_modules\...`
+fn from_npx(program: &Path) -> bool {
+    let parts: Vec<_> = program.components().map(|c| c.as_os_str()).collect();
+    parts.windows(3).any(|w| w[0].eq_ignore_ascii_case("_npx") && w[2].eq_ignore_ascii_case("node_modules"))
+}
+
+/// Puts `program`, of version `mine`, at `kept`, unless a newer one is there. True if `kept` is now this program.
+/// A copy that cannot be replaced (it is running) stays as it is until a later start.
+fn keep_copy(program: &Path, kept: &Path, mine: &str, theirs: &str) -> std::io::Result<bool> {
+    let number = |v: &str| v.split('.').map(|n| n.parse().unwrap_or(0)).collect::<Vec<u32>>();
+    if kept.exists() && number(theirs) > number(mine) {
+        return Ok(false);
+    }
+    let bytes = std::fs::read(program)?;
+    if std::fs::read(kept).is_ok_and(|old| old == bytes) {
+        return Ok(true);
+    }
+    if let Some(folder) = kept.parent() {
+        std::fs::create_dir_all(folder)?;
+    }
+    // Written beside it and then renamed, so that a half-written exe is never the one Windows starts.
+    let new = kept.with_extension("new");
+    match std::fs::write(&new, bytes).and_then(|()| std::fs::rename(&new, kept)) {
+        Ok(()) => Ok(true),
+        Err(error) => {
+            let _ = std::fs::remove_file(&new);
+            if kept.exists() { Ok(false) } else { Err(error) }
+        }
+    }
+}
+
+/// Windows starts the copy that ran last (see `startup_program` for npx), so moving the exe or getting a newer one needs no extra step.
 pub fn refresh_autostart() {
     if autostart(AUTOSTART) {
         let _ = set_autostart(AUTOSTART, true);
@@ -254,6 +310,45 @@ mod tests {
         let athens = Place { name: "Athens, Attica, Greece".into(), latitude: 37.98, longitude: 23.73 };
         assert_eq!(parse_place("37.98,23.73,Athens, Attica, Greece"), Some(athens));
         assert_eq!(parse_place(""), None);
+    }
+
+    #[test]
+    fn only_npx_runs_need_a_copy() {
+        let npx = r"C:\Users\a\AppData\Local\npm-cache\_npx\1a2b3c\node_modules\windyisle\bin\windyisle.exe";
+        assert!(from_npx(Path::new(npx)));
+        assert!(from_npx(Path::new(r"D:\cache\_NPX\1a2b3c\Node_Modules\windyisle\bin\windyisle.exe")), "moved cache");
+        for stays in [
+            r"C:\Users\a\Downloads\windyisle.exe",
+            r"C:\Users\a\AppData\Roaming\npm\node_modules\windyisle\bin\windyisle.exe",
+            r"C:\Users\a\AppData\Local\Windyisle\windyisle.exe",
+            r"C:\code\_npx\windyisle.exe",
+        ] {
+            assert!(!from_npx(Path::new(stays)), "{stays}");
+        }
+    }
+
+    #[test]
+    fn kept_copy_is_updated_but_not_downgraded() {
+        use std::os::windows::fs::OpenOptionsExt;
+        let folder = std::env::temp_dir().join(format!("windyisle-keep-{}", std::process::id()));
+        let (program, kept) = (folder.join("new.exe"), folder.join("kept").join("windyisle.exe"));
+        std::fs::create_dir_all(&folder).unwrap();
+        let run = |content: &str, mine, theirs| {
+            std::fs::write(&program, content).unwrap();
+            let current = keep_copy(&program, &kept, mine, theirs).unwrap();
+            (current, std::fs::read_to_string(&kept).unwrap())
+        };
+        assert_eq!(run("one", "1.0.0", "9.0.0"), (true, "one".into()), "no copy yet, whatever the registry says");
+        assert_eq!(run("two", "1.10.0", "1.9.0"), (true, "two".into()));
+        assert_eq!(run("old", "1.9.0", "1.10.0"), (false, "two".into()));
+        assert_eq!(run("same version", "1.10.0", "1.10.0"), (true, "same version".into()));
+        // Held open without sharing, as good as running: it cannot be replaced.
+        let held = std::fs::OpenOptions::new().read(true).share_mode(1).open(&kept).unwrap();
+        assert_eq!(run("three", "2.0.0", "1.10.0"), (false, "same version".into()));
+        assert!(!kept.with_extension("new").exists());
+        drop(held);
+        assert_eq!(run("three", "2.0.0", "1.10.0"), (true, "three".into()));
+        std::fs::remove_dir_all(&folder).unwrap();
     }
 
     #[test]

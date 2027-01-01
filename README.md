@@ -47,7 +47,9 @@ Made for 64-bit Windows 11. Windows 10 hasn't been tested.
 
 Turn on **Wireless mouse** in the same menu to see your mouse's battery in the pill. It supports the same mice as [TrayMouse](https://github.com/giannisBFMV/traymouse#supported-mice).
 
-To remove Windyisle, untick **Start with Windows**, quit it and delete the exe.
+If you run it with `npx`, **Start with Windows** starts a copy kept in `%LOCALAPPDATA%\Windyisle`, so clearing npm's cache doesn't break it. To update that copy, quit Windyisle and run `npx windyisle@latest`.
+
+To remove Windyisle, untick **Start with Windows**, quit it and delete the exe. If you used `npx`, delete the `%LOCALAPPDATA%\Windyisle` folder too.
 
 ## Privacy: what's local and what's online
 
